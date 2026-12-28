@@ -44,3 +44,31 @@ const areas={"Measuring and testing":["Groundwork","Switchboard","Tensorforge","
 for(const[k,v]of Object.entries(areas)){const d=el('div',{className:'dots'});v.forEach(()=>d.append(el('i')));d.append(el('b',{},String(v.length)));$('#breadth').append(el('div',{className:'br'},el('strong',{},k),d,el('span',{},v.join(', '))))}
 
 $('#copy').onclick=async e=>{const a='diyoraanjan+careers@gmail.com';try{await navigator.clipboard.writeText(a);e.target.textContent='Email address copied'}catch{e.target.textContent=a}};
+
+// Hero web. Nodes come from build.py; this draws the threads, moves them, and lights one group at a time.
+(()=>{const web=$('#web'),box=web.querySelector('.web-box'),cv=web.querySelector('canvas'),cx=cv.getContext('2d'),cap=web.querySelector('.web-cap'),pause=web.querySelector('.web-pause');
+const nodes=[...web.querySelectorAll('.node')].map((b,i)=>({b,g:+b.dataset.g,main:i%4===0,fx:parseFloat(b.style.left)/100,fy:parseFloat(b.style.top)/100,x:0,y:0}));
+const names=g=>nodes.filter(n=>n.g===g).map(n=>n.b.textContent.trim()).join(', ');
+const rim=nodes.filter(n=>!n.main),mains=nodes.filter(n=>n.main);
+let W=0,H=0,t=0,last=0,active=0,held=null,since=0,visible=true,raf=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const light=g=>{active=g;nodes.forEach(n=>n.b.classList.toggle('on',n.g===g));cap.textContent=nodes.find(n=>n.g===g).b.dataset.group};
+function size(){const r=devicePixelRatio||1;W=box.clientWidth;H=box.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);draw()}
+const hub=()=>({x:W/2,y:H*.485});
+// A strand sags toward the middle, like a real web.
+function strand(a,b,sag){const h=hub(),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;cx.beginPath();cx.moveTo(a.x,a.y);cx.quadraticCurveTo(mx+(h.x-mx)*sag,my+(h.y-my)*sag,b.x,b.y);cx.stroke()}
+function draw(){cx.clearRect(0,0,W,H);const h=hub(),grow=playing?Math.min(1,t/1.1):1,out=p=>({x:h.x+(p.x-h.x)*grow,y:h.y+(p.y-h.y)*grow});
+ nodes.forEach((n,i)=>{const s=(n.main?3:5)*(W<400?.3:Math.min(1,W/530));const dx=playing||t?Math.sin(t*.8+i*1.7)*s:0,dy=playing||t?Math.cos(t*.65+i*2.3)*s:0;n.x=n.fx*W+dx;n.y=n.fy*H+dy;n.b.style.transform=`translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`});
+ cx.lineCap='round';cx.lineWidth=1;cx.strokeStyle='rgba(255,255,255,.34)';
+ rim.forEach((n,i)=>strand(out(n),out(rim[(i+1)%rim.length]),.14));
+ mains.forEach((n,i)=>strand(out(n),out(mains[(i+1)%mains.length]),.16));
+ // A middle ring crosses the outer threads, halfway along each.
+ const mid=rim.map(n=>{const m=mains[n.g];return{x:(n.x+m.x)/2,y:(n.y+m.y)/2}});mid.forEach((p,i)=>strand(out(p),out(mid[(i+1)%mid.length]),.1));
+ for(const n of nodes){const on=n.g===active,a=n.main?h:mains[n.g];cx.strokeStyle=on?'#ffe37a':'rgba(255,255,255,.5)';cx.lineWidth=on?2.5:1.2;const p=out(a),q=out(n);cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}
+ if(playing&&grow===1)for(const n of rim){const m=mains[n.g],on=n.g===active,k=(t*(on?.55:.22)+rim.indexOf(n)*.37)%1,[a,b,u]=k<.5?[h,m,k*2]:[m,n,k*2-1];cx.fillStyle=on?'#fff':'rgba(255,227,122,.75)';cx.beginPath();cx.arc(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u,on?4:2.5,0,7);cx.fill()}}
+function step(now){raf=0;if(!playing||!visible)return;const d=Math.min(.3,(now-last)/1000||0);last=now;t+=d;if(held===null){since+=d;if(since>3){since=0;light((active+1)%5)}}draw();raf=requestAnimationFrame(step)}
+const run=()=>{if(!raf&&playing&&visible){last=performance.now();raf=requestAnimationFrame(step)}};
+const label=()=>pause.textContent=playing?'Pause animation':'Play animation';
+pause.onclick=()=>{playing=!playing;label();playing?run():draw()};
+nodes.forEach(n=>{n.b.setAttribute('aria-label',`${n.b.textContent.trim()}. ${n.b.dataset.group}: ${names(n.g)}`);const on=()=>{held=n.g;light(n.g);if(!playing)draw()},off=()=>{held=null;since=0};n.b.onmouseenter=n.b.onfocus=n.b.onclick=on;n.b.onmouseleave=n.b.onblur=off});
+new IntersectionObserver(e=>{visible=e[0].isIntersecting;run()}).observe(box);new ResizeObserver(size).observe(box);
+light(0);label();size();run()})();

@@ -1,5 +1,6 @@
 """Writes index.html. Run: python build.py"""
 import json
+import math
 import re
 from pathlib import Path
 from urllib.parse import quote
@@ -178,10 +179,21 @@ skills = [("AI systems", "RAG, AI agents, LangGraph, LangChain, MCP, Claude, Gem
           ("Languages", "Python, C++, TypeScript, JavaScript, SQL, Bash")]
 skills_html = "".join(f'<div class="wall"><h3>{a}</h3>{tiles(b)}</div>' for a, b in skills)
 
-# The hero drawing: the layers of a system, each with the tools I use for it.
-layers = [("Agents and search", "LangGraph, MCP, LangChain, Claude"), ("Models", "PyTorch, Hugging Face, vLLM, ONNX"), ("Data", "PostgreSQL, Redis, Qdrant, Spark"),
-          ("Services", "Python, FastAPI, React, TypeScript"), ("Cloud", "Kubernetes, Docker, AWS, Terraform")]
-stack_html = "".join(f'<li style="--n:{n}"><b>{a}</b>{tiles(b)}</li>' for n, (a, b) in enumerate(layers))
+# The hero web: one main tool per group near the middle, three more on the rim. app.js draws the threads.
+WEB = [("Agents and search", "LangGraph, MCP, Claude, LangChain"), ("Models", "PyTorch, Hugging Face, vLLM, ONNX"), ("Data", "PostgreSQL, Redis, Qdrant, Spark"),
+       ("Cloud", "Kubernetes, Docker, AWS, Terraform"), ("Services", "Python, FastAPI, React, TypeScript")]
+
+
+def web_nodes():
+    out = []
+    for g, (group, names) in enumerate(WEB):
+        for k, n in enumerate(names.split(", ")):
+            a = math.radians(-90 + 72 * g + (0 if k == 0 else (k - 2) * 24))
+            rx, ry = (22, 23) if k == 0 else (42, 43)
+            x, y = 50 + rx * math.cos(a), 48.5 + ry * math.sin(a)
+            out.append(f'<li><button type="button" class="node" data-g="{g}" data-group="{group}" style="left:{x:.2f}%;top:{y:.2f}%"><span>{ic(TECH[n], color=True)}</span><b>{n}</b></button></li>')
+    return "".join(out)
+
 
 ROLE_TECH = ["RAG, LangGraph, MCP, Python, FastAPI, PostgreSQL, Pydantic, Docker, AWS, OpenTelemetry, n8n", "Python, FastAPI, React, Spark, SQL", "Python, SQL", "Next.js, Node.js", "React, Node.js, AWS"]
 ROLE_ICON = ["l-factory", "l-heart-pulse", "l-graduation-cap", "l-app-window", "l-link"]
@@ -211,7 +223,7 @@ html = f'''<!doctype html>
 <ul class="keys"><li>{ic("l-search")}RAG and search</li><li>{ic("l-workflow")}AI agents</li><li>{ic("l-server")}LLM platforms</li><li>{ic("modelcontextprotocol")}MCP servers</li><li>{ic("python")}Python APIs</li><li>{ic("l-cloud")}Cloud and Kubernetes</li></ul>
 <p class="acts"><a class="btn inv" href="mailto:{MAIL}?subject={quote("Role for Anjan")}">{ic("l-mail")}Email me about a role</a><a class="btn line-b" href="https://github.com/Anjan50">{ic("github")}See my GitHub</a></p>
 <p class="where-at">{ic("l-map-pin")}Plano, Texas. Open to software engineering and AI platform roles.</p></div>
-<figure class="stack3"><ol>{stack_html}</ol></figure></section>
+<figure class="web" id="web"><div class="web-box"><canvas aria-hidden="true"></canvas><p class="hub">AI<br>systems</p><ul>{web_nodes()}</ul></div><figcaption><span class="web-cap">The tools I build with</span><button type="button" class="web-pause">Pause animation</button></figcaption></figure></section>
 
 <section id="ask" class="askrow"><div><h2>Short on time?</h2><p>Pick a question. Each highlighted line jumps to the work behind it.</p></div>
 <div class="ask"><div class="qs" role="group" aria-label="Pick a question"></div><div class="ans" aria-live="polite"><p>Search that shows its sources, agents that ask when unsure, and the platform that keeps both running.</p></div></div></section>
