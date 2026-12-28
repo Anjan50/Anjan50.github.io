@@ -10,3 +10,6 @@ python build.py
 
 Chart data is in `app.js`. The network chart uses the published results in
 [accel-overlay-nw](https://github.com/Anjan50/accel-overlay-nw).
+
+Icons are in `icons.json`: technology logos from [Simple Icons](https://simpleicons.org) (CC0) where available,
+and interface symbols from [Lucide](https://lucide.dev) (ISC). Logos belong to their owners.

@@ -4,7 +4,7 @@ const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Obje
 // Hero: plain text, or [text, link, source name]
 const QA=[
 ["What do you build?",["Search over company documents that ",["shows the page behind each answer","#groundwork","Groundwork"],". Agents that ",["stop and ask when they are unsure","#conductor","Conductor"],". And the shared platform that ",["keeps working when a provider goes down","#switchboard","Switchboard"],"."]],
-["Can I read your code?",["Yes. Start with a tool that ",["grades AI tool servers from A to F","#report-card","MCP Report Card"],", or one that ",["checks add-ons before an agent runs them","#agentgate","AgentGate"],". Other teams have ",["reviewed and merged my changes","#open-source","Accepted by other teams"]," too."]],
+["Can I read your code?",["Yes. Start with a tool that ",["grades AI tool servers from A to F","#report-card","MCP Report Card"],", or one that ",["checks add-ons before an agent runs them","#agentgate","AgentGate"],". Other teams have ",["reviewed and merged my changes","#open-source","Open source"]," too."]],
 ["How do you make decisions?",["I measure first. In a network study, ",["the best setting depended on the load","#overlay","Kubernetes network study"],", so one rule would have been wrong. In model training, ",["the time was lost in waiting","#tensorforge","Tensorforge"],", so that is what I fixed."]],
 ["Who have you built for?",["People with a job to do: ",["factory engineers, claims staff and faculty","#work","The work so far"],". I sit with them, learn the work, and leave them with a tool they can question."]]];
 const qs=$('.qs'),ans=$('.ans');
