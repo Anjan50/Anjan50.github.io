@@ -11,7 +11,12 @@ ICONS = json.loads(Path(__file__).with_name("icons.json").read_text(encoding="ut
 used = {}
 
 # Name shown on the page: icon. Names starting with "l-" are plain symbols, not logos.
-TECH = {"Python": "python", "C++": "cplusplus", "TypeScript": "typescript", "JavaScript": "javascript", "SQL": "l-database", "Bash": "gnubash",
+TECH = {"Java": "java", "Spring Boot": "springboot", "Spring Security": "springsecurity", "Hibernate": "hibernate", "Groovy": "apachegroovy", "Grails": "l-leaf", "GSP": "l-app-window",
+        "JUnit 5": "junit5", "Spock": "l-flask-conical", "Maven": "apachemaven", "OpenAPI": "swagger", "MySQL": "mysql", "Elasticsearch": "elasticsearch", "Jenkins": "jenkins", "Git": "git", "Jira": "jira",
+        "Manex ERP": "l-factory", "REST APIs": "l-webhook", "Service integration": "l-plug", "Schedulers": "l-calendar-clock", "Business rules": "l-list-checks", "Document processing": "l-file-text",
+        "Data parsing": "l-scan-text", "Flat files": "l-file-spreadsheet", "Legacy modernization": "l-refresh-cw", "Component-based UI": "l-panels-top-left", "Unit and integration tests": "l-circle-check",
+        "Production support": "l-life-buoy",
+        "Python": "python", "C++": "cplusplus", "TypeScript": "typescript", "JavaScript": "javascript", "SQL": "l-database", "Bash": "gnubash",
         "RAG": "l-search", "Hybrid search": "l-search", "AI agents": "l-workflow", "LangGraph": "langgraph", "LangChain": "langchain", "MCP": "modelcontextprotocol",
         "Claude": "claude", "Gemini": "googlegemini", "n8n": "n8n", "Ragas": "l-circle-check", "PyTorch": "pytorch", "TensorFlow": "tensorflow", "Hugging Face": "huggingface",
         "vLLM": "vllm", "LiteLLM": "l-workflow", "Ollama": "ollama", "ONNX": "onnx", "OpenVINO": "l-cpu", "PostgreSQL": "postgresql", "pgvector": "postgresql",
@@ -171,17 +176,19 @@ prs = [
 prs_html = "".join(f'''<li><div><p class="repo"><span class="merged">{ic("l-git-merge")}Merged</span><strong>{ic("github")}{r}</strong><span>{ic("l-star")}About {s} stars</span></p><h3><a href="{u}">{t}</a></h3><p>{d}</p><p class="stack">{w}</p></div>
 <dl class="ba"><div><dt>Before</dt><dd>{b[0]}</dd></div><div class="now"><dt>After</dt><dd>{b[1]}</dd></div></dl></li>''' for r, w, s, u, t, d, b in prs)
 
-skills = [("AI systems", "RAG, AI agents, LangGraph, LangChain, MCP, Claude, Gemini, n8n, Ragas"),
+skills = [("Java and backend", "Java, Spring Boot, Spring Security, Hibernate, Groovy, Grails, GSP, Maven, JUnit 5, Spock, OpenAPI"),
+          ("AI systems", "RAG, AI agents, LangGraph, LangChain, MCP, Claude, Gemini, n8n, Ragas"),
           ("Models and serving", "PyTorch, TensorFlow, Hugging Face, vLLM, LiteLLM, ONNX, OpenVINO"),
-          ("Data", "PostgreSQL, pgvector, Qdrant, Chroma, Redis, DynamoDB, BigQuery, Spark, Airflow"),
-          ("Cloud and platform", "Kubernetes, Docker, Helm, Terraform, AWS, Google Cloud, Linux, GitHub Actions, OpenTelemetry, Prometheus, Grafana"),
-          ("Backend and web", "FastAPI, Celery, Node.js, React, Next.js"),
-          ("Languages", "Python, C++, TypeScript, JavaScript, SQL, Bash")]
+          ("Data and search", "PostgreSQL, MySQL, SQL, Elasticsearch, pgvector, Qdrant, Chroma, Redis, DynamoDB, BigQuery, Spark, Airflow"),
+          ("Cloud and platform", "Kubernetes, Docker, Helm, Terraform, AWS, Google Cloud, Linux, Jenkins, GitHub Actions, Git, Jira, OpenTelemetry, Prometheus, Grafana"),
+          ("Python and web", "FastAPI, Celery, Node.js, React, Next.js"),
+          ("Languages", "Java, Python, C++, TypeScript, JavaScript, Bash"),
+          ("What I use them for", "REST APIs, Service integration, Business rules, Schedulers, Document processing, Data parsing, Flat files, Legacy modernization, Component-based UI, Unit and integration tests, Production support")]
 skills_html = "".join(f'<div class="wall"><h3>{a}</h3>{tiles(b)}</div>' for a, b in skills)
 
 # The hero web: one main tool per group near the middle, three more on the rim. app.js draws the threads.
 WEB = [("Agents and search", "LangGraph, MCP, Claude, LangChain"), ("Models", "PyTorch, Hugging Face, vLLM, ONNX"), ("Data", "PostgreSQL, Redis, Qdrant, Spark"),
-       ("Cloud", "Kubernetes, Docker, AWS, Terraform"), ("Services", "Python, FastAPI, React, TypeScript")]
+       ("Cloud", "Kubernetes, Docker, AWS, Terraform"), ("Services", "Java, Spring Boot, Python, FastAPI")]
 
 
 def web_nodes():
@@ -195,8 +202,50 @@ def web_nodes():
     return "".join(out)
 
 
-ROLE_TECH = ["RAG, LangGraph, MCP, Python, FastAPI, PostgreSQL, Pydantic, Docker, AWS, OpenTelemetry, n8n", "Python, FastAPI, React, Spark, SQL", "Python, SQL", "Next.js, Node.js", "React, Node.js, AWS"]
-ROLE_ICON = ["l-factory", "l-heart-pulse", "l-graduation-cap", "l-app-window", "l-link"]
+ROLE_TECH = ["Java, Spring Boot, Manex ERP, RAG, LangGraph, MCP, Python, FastAPI, PostgreSQL, Pydantic, Docker, AWS, OpenTelemetry, n8n", "Python, FastAPI, Java, Spring Boot, React, Spark, SQL", "Java, Spring Boot, Business rules, Unit and integration tests, Jira", "Python, SQL", "Next.js, Node.js", "React, Node.js, AWS"]
+ROLE_ICON = ["l-factory", "l-heart-pulse", "l-list-checks", "l-graduation-cap", "l-app-window", "l-link"]
+
+finscope = svg(560, 250, "FinScope fetches company filings from the SEC, extracts the figures, stores them in PostgreSQL, and serves a REST API and dashboard. A monitor checks for new filings and raises alerts.",
+    path("M125 65H155M285 65H315M435 65H455M375 95V125M315 153H285M155 153H125")
+    + box(5, 35, 120, 60, "SEC filings", "public source") + box(155, 35, 130, 60, "Extract", "figure and source") + box(315, 35, 120, 60, "Spring Boot", "REST API", "b k") + box(455, 35, 100, 60, "Dashboard")
+    + box(315, 125, 120, 56, "PostgreSQL", "ten years") + box(155, 125, 130, 56, "Watchlist", "checks for filings") + box(5, 125, 120, 56, "Alert", "new filing", "b y")
+    + '<text class="s" x="280" y="225">every figure keeps a link to the filing it came from</text>')
+finscope_ui = '''<div class="mock"><p class="mock-h">Company profile</p>
+<ul class="steps"><li><span>Revenue, profit, assets and liabilities</span><b>10 years</b></li><li><span>Ratios, year by year</span><b>Calculated</b></li><li><span>Figure not reported by the company</span><b>Marked derived</b></li><li class="hold"><span>New annual report filed</span><b>Alert</b></li></ul>
+<p class="why">Select any figure to open the original filing.</p><p class="note">Illustration of the company page.</p></div>'''
+
+riskledger = svg(560, 170, "RiskLedger takes a company's financial statements, calculates ratios, applies a published scoring formula, and records a low, medium or high risk level with its reasons.",
+    path("M115 85H145M265 85H295M415 85H445")
+    + box(5, 55, 110, 60, "Statements", "from filings") + box(145, 55, 120, 60, "Ratios", "debt and profit") + box(295, 55, 120, 60, "Score", "open formula", "b k") + box(445, 55, 110, 60, "Risk level", "with reasons", "b y")
+    + '<text class="s" x="280" y="150">past scores are kept and never rewritten</text>')
+# Weights from RiskScorer in the project. They add up to 100.
+WEIGHTS = [("Interest coverage", 25), ("Debt to revenue", 20), ("Debt to equity", 15), ("Net margin", 15), ("Revenue growth", 15), ("Current ratio", 10)]
+riskledger_ui = ('<div class="mock"><p class="mock-h">What goes into a score</p>' + "".join(f'<div class="hb wide"><span>{n}</span><i style="width:{w * 4}%"></i><b>{w}</b></div>' for n, w in WEIGHTS)
+                 + '<p class="note">Points out of 100, from the project code. A simplified formula for demonstration, not a credit rating.</p></div>')
+
+java = [
+    ("finscope", "FinScope", "Company financials you can trace to the filing",
+     "Financial figures are public, but comparing two companies still takes hours of reading. FinScope reads the filings from SEC EDGAR, calculates the ratios, and <strong>keeps a link to the source of every figure</strong>. Watch a company, and it tells you when something new is filed.",
+     ["Spring Boot REST API for search, financials, ratios, filings, comparisons, a watchlist and alerts.", "Companies report the same figure under different names. The service picks the right one and marks anything it had to work out.", "Requests to the SEC are paced and retried. If the SEC is down, saved data is still served.", "Tests run the whole application against a real PostgreSQL database."],
+     "Why it matters: a number without a source is an opinion.", "Java, Spring Boot, Hibernate, PostgreSQL, Maven, OpenAPI, Docker", finscope, finscope_ui),
+    ("riskledger", "RiskLedger", "A credit risk score that explains itself",
+     "A score is only useful if someone can defend it. RiskLedger turns a company's statements into ratios, scores the risk as <strong>low, medium or high</strong>, and shows how much each factor added. Every past score is kept, so you can see what changed and why.",
+     ["Spring Security with JWT sign-in, and separate viewer, analyst and admin roles.", "Search, filters, sorting and pages over the company list, and a history of every assessment.", "When data is missing, it says so. It does not count a gap as zero, and it gives no score when too much is unknown.", "JUnit 5 and Mockito tests for the rules, plus integration tests on a real PostgreSQL database."],
+     "Why it matters: people accept a hard answer when they can see how it was reached.", "Java, Spring Boot, Spring Security, Hibernate, PostgreSQL, JUnit 5, OpenAPI, Docker", riskledger, riskledger_ui),
+]
+
+
+def java_case(p):
+    pid, name, line, text, points, call, tech, art, ui = p
+    return f'''<article class="case" id="{pid}"><div class="case-t"><h3>{name}<span class="flag">{ic("l-lock")}Not public yet</span></h3><p class="line">{line}</p><p>{text}</p>{tags(tech)}
+<details><summary>How it is built</summary><ul>{"".join(f"<li>{x}</li>" for x in points)}</ul></details>
+<p class="call">{call}</p>
+<a class="btn" href="{ask(name)}" data-project="{name}">{ic("l-mail")}Request access to {name}</a></div>
+<div class="case-v"><div class="scroll" tabindex="0" role="group" aria-label="{name} diagram">{art}</div>{ui}</div></article>'''
+
+
+java_html = f'''<section id="java"><div class="head"><h2>{ic("java","hi")}Java and Spring Boot projects</h2><p>Two finance applications, built on public company filings. Both run today, and I am still improving them. The code will be public soon. Until then, ask and I will share it.</p></div>
+{"".join(map(java_case, java))}</section>'''
 
 work_flow = svg(1000, 150, "How a question is handled: it is searched by meaning and by exact words, the best passages are chosen, an answer is written with sources, and anything uncertain goes to a person. Every change is tested against known questions before release.",
     path("M160 50H210M370 50H420M580 50H630M790 50H840M210 96V108H790V96")
@@ -215,14 +264,14 @@ html = f'''<!doctype html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap">
 <link rel="stylesheet" href="styles.css"></head><body>
 <!--sprite--><a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="mono" href="#main" aria-label="Back to top">AD</a><nav aria-label="Main"><a href="#skills">Skills</a><a href="#work">Work</a><a href="#private">Private projects</a><a href="#public">Public projects</a><a href="#open-source">Open source</a><a href="#contact">Contact</a></nav><p class="quick"><a href="https://github.com/Anjan50" aria-label="GitHub">{ic("github")}</a><a href="https://linkedin.com/in/anjandiyora" aria-label="LinkedIn">{ic("linkedin")}</a></p></header>
+<header class="top"><a class="mono" href="#main" aria-label="Back to top">AD</a><nav aria-label="Main"><a href="#skills">Skills</a><a href="#work">Work</a><a href="#java">Java projects</a><a href="#private">Private projects</a><a href="#public">Public projects</a><a href="#open-source">Open source</a><a href="#contact">Contact</a></nav><p class="quick"><a href="https://github.com/Anjan50" aria-label="GitHub">{ic("github")}</a><a href="https://linkedin.com/in/anjandiyora" aria-label="LinkedIn">{ic("linkedin")}</a></p></header>
 <main id="main">
 <section class="hero"><div class="hero-t"><h1>Anjan Diyora</h1>
 <p class="role">Software engineer, <mark>AI and backend</mark></p>
 <p class="lead">I build AI that people can check, correct and rely on.</p>
-<ul class="keys"><li>{ic("l-search")}RAG and search</li><li>{ic("l-workflow")}AI agents</li><li>{ic("l-server")}LLM platforms</li><li>{ic("modelcontextprotocol")}MCP servers</li><li>{ic("python")}Python APIs</li><li>{ic("l-cloud")}Cloud and Kubernetes</li></ul>
+<ul class="keys"><li>{ic("l-search")}RAG and search</li><li>{ic("l-workflow")}AI agents</li><li>{ic("l-server")}LLM platforms</li><li>{ic("modelcontextprotocol")}MCP servers</li><li>{ic("java")}Java and Spring Boot</li><li>{ic("python")}Python APIs</li><li>{ic("l-cloud")}Cloud and Kubernetes</li></ul>
 <p class="acts"><a class="btn inv" href="mailto:{MAIL}?subject={quote("Role for Anjan")}">{ic("l-mail")}Email me about a role</a><a class="btn line-b" href="https://github.com/Anjan50">{ic("github")}See my GitHub</a></p>
-<p class="where-at">{ic("l-map-pin")}Plano, Texas. Open to software engineering and AI platform roles.</p></div>
+<p class="where-at">{ic("l-map-pin")}Plano, Texas. Open to software engineering, Java backend and AI platform roles.</p></div>
 <figure class="web" id="web"><div class="web-box"><canvas aria-hidden="true"></canvas><p class="hub">AI<br>systems</p><ul>{web_nodes()}</ul></div><figcaption><span class="web-cap">The tools I build with</span><button type="button" class="web-pause">Pause animation</button></figcaption></figure></section>
 
 <section id="ask" class="askrow"><div><h2>Short on time?</h2><p>Pick a question. Each highlighted line jumps to the work behind it.</p></div>
@@ -230,18 +279,22 @@ html = f'''<!doctype html>
 
 <section id="skills" class="tint"><div class="head"><h2>What I work with</h2><p>The tools change every year. These are the ones I have worked with.</p></div>{skills_html}</section>
 
-<section id="work"><div class="head"><h2>{ic("l-briefcase","hi")}The work so far</h2><p>I have worked in a factory, in healthcare claims, at a university and on web products. The setting changes. The job stays the same: sit with the people doing the work, find what slows them down, and fix that first.</p></div>
+<section id="work"><div class="head"><h2>{ic("l-briefcase","hi")}The work so far</h2><p>I have worked in a factory, in healthcare claims, on benefits rules, at a university and on web products. The setting changes. The job stays the same: sit with the people doing the work, find what slows them down, and fix that first.</p></div>
 <figure class="flow"><div class="scroll" tabindex="0" role="group" aria-label="Diagram of the usual pattern">{work_flow}</div><figcaption>The pattern I use most. The last step matters as much as the first.</figcaption></figure>
 <ol class="roles">
 <li><p class="when">{ic(ROLE_ICON[0],"ri")}July 2025 to now</p><div><h3>Software engineer, AI and backend platforms</h3><p class="where">Electronics manufacturing</p><p>On a factory floor the answer usually exists. It sits in a standard, a work instruction or last year's defect report, and nobody has time to dig for it. I built the <strong>assistant that finds it and shows where it came from</strong>.</p>
-<ul><li>Agents look into failed inspections and electrical tests, <strong>draft a likely cause</strong>, and hand unclear cases to a reviewer.</li><li>Test logs, supplier PDFs and parts lists become <strong>checked records</strong> instead of typing work.</li><li>No prompt or search change ships until it passes a <strong>fixed set of test questions</strong>.</li><li>I run <strong>hands-on workshops</strong> with the production, inventory and quality teams who use these tools.</li></ul>{tags(ROLE_TECH[0])}</div></li>
-<li><p class="when">{ic(ROLE_ICON[1],"ri")}January to May 2025</p><div><h3>Software engineer, AI and data (co-op)</h3><p class="where">Healthcare claims</p><p>Claims work leaves little room for guessing. I built services that read scanned forms and let operations staff ask questions of policy documents, with <strong>the source beside each answer</strong>. When an extracted field disagreed with the original record, a person saw it. All of it handled protected health data under HIPAA.</p>{tags(ROLE_TECH[1])}</div></li>
-<li><p class="when">{ic(ROLE_ICON[2],"ri")}August to December 2024</p><div><h3>Graduate research assistant</h3><p class="where">University exam platform</p><p>I built the <strong>backend that generates exam papers</strong> from question banks, and tried out AI-drafted questions. Faculty reviewed every one before it was used.</p>{tags(ROLE_TECH[2])}</div></li>
-<li><p class="when">{ic(ROLE_ICON[3],"ri")}February to December 2023</p><div><h3>Software engineer</h3><p class="where">Web products</p><p>I shipped <strong>recommendation features and integrations</strong> in live web apps, with checks and fallbacks for the days the model API misbehaved.</p>{tags(ROLE_TECH[3])}</div></li>
-<li><p class="when">{ic(ROLE_ICON[4],"ri")}January 2022 to February 2023</p><div><h3>Software engineer</h3><p class="where">Marketing links and campaigns</p><p>I built a <strong>link shortening and campaign platform</strong>: the routing, the redirects, the tracking and the alerts.</p>{tags(ROLE_TECH[4])}</div></li></ol>
+<ul><li>Agents look into failed inspections and electrical tests, <strong>draft a likely cause</strong>, and hand unclear cases to a reviewer.</li><li><strong>Java and Spring Boot services</strong> keep test stations, quality records and the <strong>Manex ERP system</strong> in step. I automate the routine updates, and I fix the integration when it breaks.</li><li>Test logs, supplier PDFs and parts lists become <strong>checked records</strong> instead of typing work.</li><li>No prompt or search change ships until it passes a <strong>fixed set of test questions</strong>.</li><li>I run <strong>hands-on workshops</strong> with the production, inventory and quality teams who use these tools.</li></ul>{tags(ROLE_TECH[0])}</div></li>
+<li><p class="when">{ic(ROLE_ICON[1],"ri")}January to May 2025</p><div><h3>Software engineer, AI and data (co-op)</h3><p class="where">Healthcare claims</p><p>Claims work leaves little room for guessing. I built services that read scanned forms and let operations staff ask questions of policy documents, with <strong>the source beside each answer</strong>. When an extracted field disagreed with the original record, a person saw it. Part of the work was in Java: <strong>Spring Boot services that check claims against business rules</strong>. All of it handled protected health data under HIPAA.</p>{tags(ROLE_TECH[1])}</div></li>
+<li><p class="when">{ic(ROLE_ICON[2],"ri")}May 2024 to January 2025</p><div><h3>Software engineer (contract)</h3><p class="where">Benefits rules</p><p>The rules for who receives which benefit lived in large spreadsheets, where one answer could change several others. I turned them into <strong>Java and Spring Boot code that a team can read, test and change</strong>.</p>
+<ul><li>Questionnaire answers decide which factors apply. The service then <strong>combines those factors into one benefit decision</strong>.</li><li>I traced each spreadsheet input to a path in the code, and checked the factors and results <strong>before release</strong>.</li><li>Automated tests cover the difficult rule combinations. I fixed defects and tracked the work in Jira.</li></ul>{tags(ROLE_TECH[2])}</div></li>
+<li><p class="when">{ic(ROLE_ICON[3],"ri")}August to December 2024</p><div><h3>Graduate research assistant</h3><p class="where">University exam platform</p><p>I built the <strong>backend that generates exam papers</strong> from question banks, and tried out AI-drafted questions. Faculty reviewed every one before it was used.</p>{tags(ROLE_TECH[3])}</div></li>
+<li><p class="when">{ic(ROLE_ICON[4],"ri")}February to December 2023</p><div><h3>Software engineer</h3><p class="where">Web products</p><p>I shipped <strong>recommendation features and integrations</strong> in live web apps, with checks and fallbacks for the days the model API misbehaved.</p>{tags(ROLE_TECH[4])}</div></li>
+<li><p class="when">{ic(ROLE_ICON[5],"ri")}January 2022 to February 2023</p><div><h3>Software engineer</h3><p class="where">Marketing links and campaigns</p><p>I built a <strong>link shortening and campaign platform</strong>: the routing, the redirects, the tracking and the alerts.</p>{tags(ROLE_TECH[5])}</div></li></ol>
 <figure class="chart"><h3>Work and study, side by side</h3><p class="legend"><span><i class="c1"></i>Work</span><span><i class="c2"></i>Study</span></p><div id="gantt"></div></figure></section>
 
-<section id="private" class="tint"><div class="head"><h2>{ic("l-lock","hi")}Private projects</h2><p>These are the four I would most like to talk about. The code is private and still in progress, and the screens are mockups. Ask for access and an email opens, already addressed and filled in.</p></div>
+{java_html}
+
+<section id="private" class="tint"><div class="head"><h2>{ic("l-lock","hi")}Private projects</h2><p>These four are about AI systems. The code is private and still in progress, and the screens are mockups. Ask for access and an email opens, already addressed and filled in.</p></div>
 {"".join(map(private_html, private))}</section>
 
 <section id="public"><div class="head"><h2>{ic("l-code-xml","hi")}Source code you can open now</h2><p>The code is public. Read it, run it, or tell me what you would have done differently.</p></div>
@@ -254,7 +307,7 @@ html = f'''<!doctype html>
 <article class="case" id="overlay"><div class="case-t"><h3>Kubernetes network study</h3><p class="line">Same hardware, more traffic</p><p>Container networks can leave one processor core doing most of the work. With two co-authors, I tested ways to spread that load using settings already in the Linux kernel. Each result comes from 20 runs.</p><p><strong>What I would tell a team:</strong> tuning the host alone is enough for a single stream. With many streams, tune the containers too. That was worth 24% at 16 streams.</p>{tags("Linux, Kubernetes, Calico, Helm, Docker, Python")}<p class="acts"><a class="btn" href="{GH}accel-overlay-nw">{ic("github")}View the network study</a></p></div>
 <div class="case-v"><figure class="chart"><h4>Extra throughput compared with no tuning</h4><p class="legend"><span><i class="c1"></i>Host only</span><span><i class="c2"></i>Host and containers</span></p><div id="net"></div><details><summary>Show the numbers</summary><div id="net-table"></div></details></figure></div></article>
 <h3 class="more">More to look through</h3><ul class="small">{small_html}</ul>
-<figure class="chart breadth"><h3>What these 14 projects have in common</h3><p>Each block is one project on this page. Most cover more than one area.</p><div id="breadth"></div></figure></section>
+<figure class="chart breadth"><h3>What these 16 projects have in common</h3><p>Each block is one project on this page. Most cover more than one area.</p><div id="breadth"></div></figure></section>
 
 <section id="open-source" class="tint"><div class="head"><h2>{ic("l-git-pull-request","hi")}Open source contributions</h2><p>Four changes merged in December 2026, in projects I do not own. Each one was reviewed and accepted by the people who run them.</p></div><ul class="prs">{prs_html}</ul></section>
 
