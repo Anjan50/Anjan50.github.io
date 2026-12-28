@@ -159,7 +159,7 @@ html = f'''<!doctype html>
 <section class="hero"><div class="hero-t"><h1>I build AI that people can check, correct and rely on.</h1>
 <p class="lead">I am Anjan Diyora, a software engineer in Plano, Texas. I take AI from a promising demo to something a team trusts on an ordinary Tuesday.</p>
 <p class="acts"><a class="btn" href="mailto:{MAIL}?subject={quote("Role for Anjan")}">Email me about a role</a><a class="plain" href="#private">See the projects</a></p></div>
-<div class="ask" id="ask"><div class="qs" role="group" aria-label="Pick a question"></div><div class="ans" aria-live="polite"><p class="q">What do you build?</p><p>Search that shows its sources, agents that ask when unsure, and the platform that keeps both running.</p></div><p class="note">I wrote these answers myself. Every highlighted line links to the work behind it.</p></div></section>
+<div class="ask" id="ask"><div class="qs" role="group" aria-label="Pick a question"></div><div class="ans" aria-live="polite"><p class="q">What do you build?</p><p>Search that shows its sources, agents that ask when unsure, and the platform that keeps both running.</p></div><p class="note">This is not a chatbot. Every highlighted line links to the work behind it.</p></div></section>
 
 <section id="work"><div class="head"><h2>The work so far</h2><p>I have worked in a factory, in healthcare claims, at a university and on web products. The setting changes. The job stays the same: sit with the people doing the work, find what slows them down, and fix that first.</p></div>
 <figure class="flow"><div class="scroll" tabindex="0" role="group" aria-label="Diagram of the usual pattern">{work_flow}</div><figcaption>The pattern I use most. The last step matters as much as the first.</figcaption></figure>
