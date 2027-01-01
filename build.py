@@ -24,7 +24,7 @@ TECH = {"Java": "java", "Spring Boot": "springboot", "Spring Security": "springs
         "Hadoop": "apachehadoop", "SQLite": "sqlite", "Kubernetes": "kubernetes", "Docker": "docker", "Helm": "helm", "Terraform": "terraform", "AWS": "aws",
         "Google Cloud": "googlecloud", "Linux": "linux", "GitHub Actions": "githubactions", "OpenTelemetry": "opentelemetry", "Prometheus": "prometheus", "Grafana": "grafana",
         "FastAPI": "fastapi", "Celery": "celery", "Node.js": "nodedotjs", "React": "react", "Next.js": "nextdotjs", "Pydantic": "pydantic", "Gradio": "gradio",
-        "SFML": "sfml", "Haystack": "haystack", "BM25": "l-search", "Calico": "l-server", "ns-3": "l-server", "WebSockets": "l-link", "NGINX": "nginx", "GitHub": "github"}
+        "SFML": "sfml", "Haystack": "haystack", "BM25": "l-search", "Calico": "l-server", "ns-3": "l-server", "WebSockets": "l-link", "NGINX": "nginx", "GitHub": "github", "Astro": "astro"}
 
 
 def ic(key, cls="i", color=False):
@@ -226,7 +226,7 @@ riskledger_ui = ('<div class="mock"><p class="mock-h">What goes into a score</p>
 java = [
     ("finscope", "FinScope", "Company financials you can trace to the filing",
      "Financial figures are public, but comparing two companies still takes hours of reading. FinScope reads the filings from SEC EDGAR, calculates the ratios, and <strong>keeps a link to the source of every figure</strong>. Watch a company, and it tells you when something new is filed.",
-     ["Spring Boot REST API for search, financials, ratios, filings, comparisons, a watchlist and alerts.", "Companies report the same figure under different names. The service picks the right one and marks anything it had to work out.", "Requests to the SEC are paced and retried. If the SEC is down, saved data is still served.", "Tests run the whole application against a real PostgreSQL database."],
+     ["Spring Boot REST API for search, financials, ratios, filings, comparisons, a watchlist and alerts.", "Companies report the same figure under different names. The service picks the right one and marks anything it had to work out.", "Requests to the SEC are paced and retried. If the SEC is down, saved data is still served.", "Tests run the whole application against a real PostgreSQL database.", "An optional assistant, built on the Claude API, answers questions and links to the filings it used."],
      "Why it matters: a number without a source is an opinion.", "Java, Spring Boot, Hibernate, PostgreSQL, Maven, OpenAPI, Docker", finscope, finscope_ui),
     ("riskledger", "RiskLedger", "A credit risk score that explains itself",
      "A score is only useful if someone can defend it. RiskLedger turns a company's statements into ratios, scores the risk as <strong>low, medium or high</strong>, and shows how much each factor added. Every past score is kept, so you can see what changed and why.",
@@ -235,16 +235,22 @@ java = [
 ]
 
 
+def java_links(pid, name):
+    if pid == "riskledger":
+        return f'<a class="btn" href="https://riskledger-7kct.onrender.com">{ic("l-external-link")}Open the RiskLedger demo</a><a class="plain" href="{GH}riskledger">{ic("github")}View the code</a></p><p class="note">Choose "Look around without an account". The free server sleeps when idle, so the first visit can take a minute.'
+    return f'<a class="btn" href="{GH}{pid}">{ic("github")}View {name} on GitHub</a>'
+
+
 def java_case(p):
     pid, name, line, text, points, call, tech, art, ui = p
-    return f'''<article class="case" id="{pid}"><div class="case-t"><h3>{name}<span class="flag">{ic("l-lock")}Not public yet</span></h3><p class="line">{line}</p><p>{text}</p>{tags(tech)}
+    return f'''<article class="case" id="{pid}"><div class="case-t"><h3>{name}</h3><p class="line">{line}</p><p>{text}</p>{tags(tech)}
 <details><summary>How it is built</summary><ul>{"".join(f"<li>{x}</li>" for x in points)}</ul></details>
 <p class="call">{call}</p>
-<a class="btn" href="{ask(name)}" data-project="{name}">{ic("l-mail")}Request access to {name}</a></div>
+<p class="acts">{java_links(pid, name)}</p></div>
 <div class="case-v"><div class="scroll" tabindex="0" role="group" aria-label="{name} diagram">{art}</div>{ui}</div></article>'''
 
 
-java_html = f'''<section id="java"><div class="head"><h2>{ic("java","hi")}Java and Spring Boot projects</h2><p>Two finance applications, built on public company filings. Both run today, and I am still improving them. The code will be public soon. Until then, ask and I will share it.</p></div>
+java_html = f'''<section id="java"><div class="head"><h2>{ic("java","hi")}Java and Spring Boot projects</h2><p>Two finance applications, built on public company filings. The code for both is public, and each repository has a short video tour. I am still improving them.</p></div>
 {"".join(map(java_case, java))}</section>'''
 
 work_flow = svg(1000, 150, "How a question is handled: it is searched by meaning and by exact words, the best passages are chosen, an answer is written with sources, and anything uncertain goes to a person. Every change is tested against known questions before release.",
@@ -297,7 +303,13 @@ html = f'''<!doctype html>
 <section id="private" class="tint"><div class="head"><h2>{ic("l-lock","hi")}Private projects</h2><p>These four are about AI systems. The code is private and still in progress, and the screens are mockups. Ask for access and an email opens, already addressed and filled in.</p></div>
 {"".join(map(private_html, private))}</section>
 
-<section id="public"><div class="head"><h2>{ic("l-code-xml","hi")}Source code you can open now</h2><p>The code is public. Read it, run it, or tell me what you would have done differently.</p></div>
+<section id="public"><div class="head"><h2>{ic("l-code-xml","hi")}Projects you can open now</h2><p>The first three are live sites with fresh data most days. The code for everything here is public to read, so tell me what you would have done differently.</p></div>
+<article class="case" id="capitolpulse"><div class="case-t"><h3>CapitolPulse</h3><p class="line">What if you copied every stock Congress bought?</p><p>Members of the US House must report their stock trades. CapitolPulse reads those filings, matches purchases with later sales, and compares each one with the S&amp;P 500. I built a score to spot the good trades, then tested it on past filings. <strong>It did not predict gains, and the site says so.</strong></p>{tags("Python, FastAPI, PostgreSQL, Next.js, TypeScript, Docker, GitHub Actions")}<p class="acts"><a class="btn" href="https://anjan50.github.io/capitolpulse/">{ic("l-external-link")}Open CapitolPulse</a><a class="plain" href="{GH}capitolpulse">{ic("github")}Read the code</a></p><p class="note">Not investment advice. The code is open to read, but not licensed for reuse.</p></div>
+<div class="case-v"><img src="assets/capitolpulse.webp" width="1262" height="485" loading="lazy" alt="CapitolPulse overview. $10,000 in an S&amp;P 500 fund grew to $18,189, while copying every House purchase grew to $14,483, from February 2023 to December 31, 2026."><p class="note">The site on January 1, 2027. Figures are recalculated Monday to Saturday.</p></div></article>
+<article class="case" id="paper-bell"><div class="case-t"><h3>Paper Bell</h3><p class="line">An AI trader that has to explain every decision</p><p>An AI gets $100,000 of pretend money and 40 trading days on real S&amp;P 500 prices. Before each trade it writes down <strong>the reason, the price where it gives up and how sure it is</strong>. Fixed limits control the risk, and every evening it checks whether its confidence was honest.</p>{tags("Python, JavaScript, GitHub Actions")}<p class="acts"><a class="btn" href="https://anjan50.github.io/paper-bell/">{ic("l-external-link")}See the live account</a><a class="plain" href="{GH}paper-bell">{ic("github")}View the code</a></p><p class="note">Pretend money only. An experiment, not investment advice. It runs until February 26, 2027.</p></div>
+<div class="case-v"><img src="assets/paper-bell.webp" width="1262" height="810" loading="lazy" alt="Paper Bell trading screen on day 2 of 40. The pretend account holds $99,944.58. A price chart marks where a stock was bought and where it would be sold, beside the reason for buying it."><p class="note">The account after day 2 of 40. Losses stay on the page too.</p></div></article>
+<article class="case" id="claudehunt"><div class="case-t"><h3>ClaudeHunt</h3><p class="line">A daily guide to what people make with Claude</p><p>New AI tools appear faster than anyone can test them. ClaudeHunt collects new finds each day, explains the basics in pictures, and <strong>shows a security scan beside each skill</strong> so you can look before you install. I built it and I maintain it.</p>{tags("Astro, JavaScript, GitHub Actions, Claude")}<p class="acts"><a class="btn" href="https://claudehunt.github.io/">{ic("l-external-link")}Visit ClaudeHunt</a><a class="plain" href="https://github.com/ClaudeHunt/claudehunt.github.io">{ic("github")}View the code</a></p><p class="note">An unofficial community project, not affiliated with Anthropic.</p></div>
+<div class="case-v"><img src="assets/claudehunt.webp" width="1262" height="715" loading="lazy" alt="ClaudeHunt home page with a search box and links to lessons, skills, tools and use cases."></div></article>
 <article class="case" id="report-card"><div class="case-t"><h3>MCP Report Card</h3><p class="line">A grade, and a fix, for any AI tool server</p><p>AI apps choose tools by reading their descriptions. A vague one leads to wrong calls, and a malicious one can take over. This reads a server's tool list and gives it a <strong>grade from A to F</strong>, in language anyone on the team can follow.</p>{tags("TypeScript, Node.js, MCP, GitHub Actions")}<p class="acts"><a class="btn" href="https://anjan50.github.io/mcp-report-card/">{ic("l-external-link")}Try MCP Report Card</a><a class="plain" href="{GH}mcp-report-card">{ic("github")}View the code</a></p></div>
 <div class="case-v"><img src="assets/report-card.webp" width="1262" height="859" loading="lazy" alt="MCP Report Card website. An example server gets a D, with a list of checks that passed and problems to fix."></div></article>
 <article class="case" id="agentgate"><div class="case-t"><h3>AgentGate</h3><p class="line">Is this safe to install?</p><p>An attack on an AI agent can be one plain sentence hidden in a file. AgentGate <strong>reads an add-on without running it</strong>, checks it with three scan engines, applies your policy and answers pass, warn or fail. A pass means nothing known was found, and the report says so.</p>{tags("Python, FastAPI, Next.js, SQLite, MCP")}<p class="acts"><a class="btn" href="https://agentgate-nine-gamma.vercel.app">{ic("l-external-link")}Visit AgentGate</a><a class="plain" href="{GH}agentgate">{ic("github")}View the code</a></p></div>
@@ -307,7 +319,7 @@ html = f'''<!doctype html>
 <article class="case" id="overlay"><div class="case-t"><h3>Kubernetes network study</h3><p class="line">Same hardware, more traffic</p><p>Container networks can leave one processor core doing most of the work. With two co-authors, I tested ways to spread that load using settings already in the Linux kernel. Each result comes from 20 runs.</p><p><strong>What I would tell a team:</strong> tuning the host alone is enough for a single stream. With many streams, tune the containers too. That was worth 24% at 16 streams.</p>{tags("Linux, Kubernetes, Calico, Helm, Docker, Python")}<p class="acts"><a class="btn" href="{GH}accel-overlay-nw">{ic("github")}View the network study</a></p></div>
 <div class="case-v"><figure class="chart"><h4>Extra throughput compared with no tuning</h4><p class="legend"><span><i class="c1"></i>Host only</span><span><i class="c2"></i>Host and containers</span></p><div id="net"></div><details><summary>Show the numbers</summary><div id="net-table"></div></details></figure></div></article>
 <h3 class="more">More to look through</h3><ul class="small">{small_html}</ul>
-<figure class="chart breadth"><h3>What these 16 projects have in common</h3><p>Each block is one project on this page. Most cover more than one area.</p><div id="breadth"></div></figure></section>
+<figure class="chart breadth"><h3>What these 19 projects have in common</h3><p>Each block is one project on this page. Most cover more than one area.</p><div id="breadth"></div></figure></section>
 
 <section id="open-source" class="tint"><div class="head"><h2>{ic("l-git-pull-request","hi")}Open source contributions</h2><p>Four changes merged in December 2026, in projects I do not own. Each one was reviewed and accepted by the people who run them.</p></div><ul class="prs">{prs_html}</ul></section>
 
