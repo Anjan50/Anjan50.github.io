@@ -160,6 +160,15 @@ small = [
 small_html = "".join(f'<li><a href="{GH}{r}">{g}<h4>{ic("github")}{n}</h4></a><p>{d}</p>{tags(s)}</li>' for n, r, d, s, g in small)
 
 prs = [
+    ("stigmer", "Backend for AI agents", "160", "https://github.com/stigmer/stigmer/pull/4465", "An error that gave bad advice",
+     "People without access to a session were told to try again, and got the same answer every time. Now the page says they do not have access and drops the button. Two new tests keep it that way.",
+     ("Unauthorized, with a Try again button", "You don't have access to this.")),
+    ("reticle", "Checks what an AI agent really did", "1,400", "https://github.com/reticlehq/reticle/pull/2885", "A failure that was not real",
+     "When a server answered \"success\", the checker read that word as the saved value and reported lost data. I narrowed the rule so real losses are still caught, and wrote 16 tests around it.",
+     ("Saved correctly, reported as lost", "Saved correctly, no false report")),
+    ("agentic_security", "Finds weak spots in AI systems", "2,100", "https://github.com/msoedov/agentic_security/pull/721", "Attacks hidden in a long page",
+     "An AI system may resist a short attack and miss one buried in a long document. I added a test page that hides the attack at the start, middle or end of about 100 KB of ordinary text.",
+     ("No test page with a long document", "A long page, with three hiding places")),
     ("agentic_security", "Finds weak spots in AI systems", "2,100", "https://github.com/msoedov/agentic_security/pull/710", "A scanner that could pass a broken target",
      "If you pointed a scan at the wrong address, the empty reply was counted as the model refusing an attack, so the scan could pass. I made it an error that tells you to check the address.",
      ("Passed", "Error: no answer text in the reply")),
@@ -172,6 +181,9 @@ prs = [
     ("reticle", "Checks what an AI agent really did", "1,400", "https://github.com/reticlehq/reticle/pull/2780", "Finishing a stalled contribution",
      "Another contributor's feature had closed with conflicts. I brought it up to date, kept their name on their work, and added a clear refusal for a combination that could not work.",
      ("Closed with conflicts", "Merged, with both of us credited")),
+    ("stigmer", "Backend for AI agents", "160", "https://github.com/stigmer/stigmer/pull/4159", "Removing what nobody used",
+     "The documentation site carried an unused package, and a workaround that existed only because of it. I removed both, then checked a clean install from a fresh copy.",
+     ("Two versions of one library, plus a workaround", "One version, no workaround")),
 ]
 prs_html = "".join(f'''<li><div><p class="repo"><span class="merged">{ic("l-git-merge")}Merged</span><strong>{ic("github")}{r}</strong><span>{ic("l-star")}About {s} stars</span></p><h3><a href="{u}">{t}</a></h3><p>{d}</p><p class="stack">{w}</p></div>
 <dl class="ba"><div><dt>Before</dt><dd>{b[0]}</dd></div><div class="now"><dt>After</dt><dd>{b[1]}</dd></div></dl></li>''' for r, w, s, u, t, d, b in prs)
@@ -321,7 +333,7 @@ html = f'''<!doctype html>
 <h3 class="more">More to look through</h3><ul class="small">{small_html}</ul>
 <figure class="chart breadth"><h3>What these 19 projects have in common</h3><p>Each block is one project on this page. Most cover more than one area.</p><div id="breadth"></div></figure></section>
 
-<section id="open-source" class="tint"><div class="head"><h2>{ic("l-git-pull-request","hi")}Open source contributions</h2><p>Four changes merged in December 2026, in projects I do not own. Each one was reviewed and accepted by the people who run them.</p></div><ul class="prs">{prs_html}</ul></section>
+<section id="open-source" class="tint"><div class="head"><h2>{ic("l-git-pull-request","hi")}Open source contributions</h2><p>Eight changes merged since late December 2026, across four projects I do not own. Each one was reviewed and accepted by the people who run them.</p></div><ul class="prs">{prs_html}</ul></section>
 
 <section id="background"><div class="head"><h2>{ic("l-graduation-cap","hi")}Background</h2><div><p><strong>Master of Science in Computer Science</strong><br>North Carolina State University, 2024 to 2025</p><p><strong>Bachelor of Technology in Computer Science and Engineering</strong><br>Parul University, 2019 to 2023</p><p class="extra">{ic("l-book-open")}Published a paper on blockchain and personal health records.</p><p class="extra">{ic("leetcode")}LeetCode contest rating of 1782, with more than 500 problems solved.</p></div></div></section>
 
